@@ -3,6 +3,10 @@
 require __DIR__ . '/core/Router.php';
 require __DIR__ . '/app/routes.php';
 
+// Exibe todas as rotas cadastradas
+// $router->debug();
+// die();
+
 // base path
 $basePath = '/boomslang';
 

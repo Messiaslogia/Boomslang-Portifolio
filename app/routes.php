@@ -1,16 +1,18 @@
 <?php
 
 require __DIR__ . '../controllers/ControllerSkateSpot.php';
+require_once __DIR__ . '/../core/JWT.php';
 $ControllerSkateSpot = new ControllerSkateSpot();
 
 $router = new Router();
 // rotas
-$router->get('/skateSpot', function () {
-    require __DIR__ . '/../pages/skateSpot.php';
-});
 
 $router->get('/', function () {
     require __DIR__ . '/../pages/index.php';
+});
+
+$router->get('/skateSpot', function () {
+    require __DIR__ . '/../pages/skateSpot.php';
 });
 
 $router->get('/spots', function () use ($ControllerSkateSpot) {
@@ -19,6 +21,8 @@ $router->get('/spots', function () use ($ControllerSkateSpot) {
 });
 
 $router->post('/sendSpots', function () use ($ControllerSkateSpot) {
+
+    JWT::verify();
     // Pega o JSON do body
     $json = file_get_contents('php://input');
     $data = json_decode($json, true);

@@ -4,6 +4,14 @@ class Router
 {
     private $routes = [];
 
+    public function debug()
+    {
+        echo "<pre>";
+        echo json_encode($this->routes);
+        // print_r(json_encode($this->routes));
+        echo "</pre>";
+    }
+
     function add($method, $pattern, $handler)
     {
         // transforma /users/{id} em regex, captura nomes
